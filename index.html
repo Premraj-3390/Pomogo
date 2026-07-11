@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ghibli">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promogo — Deep Focus Timer</title>
+  <meta name="description"
+    content="Promogo: A glassmorphic deep-focus timer with side-panel workspace, Spotify, tasks, calendar, leaderboard, and secure session lock." />
+  <meta name="theme-color" content="#0d1b2e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════════
+       DESIGN TOKENS — 4 THEMES
+    ══════════════════════════════════════════ */
+    :root,
+    [data-theme="ghibli"] {
+      --bg-a: #a8d8ea;
+      --bg-b: #87CEEB;
+      --bg-c: #b4e2f8;
+      --bg-d: #daf0ff;
+      --bg-e: #edfaf5;
+      --accent: #5BA4CF;
+      --accent2: #7EC8B8;
+      --glow: rgba(91, 164, 207, 0.38);
+      --text-1: #1a2a45;
+      --text-2: #3a5070;
+      --text-3: #7a90a8;
+      --glass: rgba(255, 255, 255, 0.13);
+      --glass-b: rgba(255, 255, 255, 0.28);
+      --glass-sh: 0 20px 50px rgba(0, 40, 100, 0.10), inset 0 1px 0 rgba(136, 26, 26, 0.35);
+      --strip: rgba(255, 255, 255, 0.09);
+      --hdr: rgba(255, 255, 255, 0.18);
+      --inp: rgba(255, 255, 255, 0.15);
+      --inp-b: rgba(255, 255, 255, 0.35);
+      --amber: #C47820;
+      --rose: #B06060;
+      --r1: #87CEEB;
+      --r2: #7EC8B8;
+      --r3: #B8A9C9;
+      --lock-bg: rgba(8, 18, 38, 0.97);
+      --particle-h1: 175;
+      --particle-h2: 240;
+    }
+
+    [data-theme="light"] {
+      --bg-a: #f0f7ff;
+      --bg-b: #e8f3ff;
+      --bg-c: #f5faff;
+      --bg-d: #ffffff;
+      --bg-e: #f0fff8;
+      --accent: #2C6FAC;
+      --accent2: #3DAA9A;
+      --glow: rgba(44, 111, 172, 0.28);
+      --text-1: #0a1628;
+      --text-2: #2d4060;
+      --text-3: #5a7090;
+      --glass: rgba(255, 255, 255, 0.62);
+      --glass-b: rgba(180, 210, 235, 0.70);
+      --glass-sh: 0 20px 50px rgba(0, 60, 140, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --strip: rgba(200, 220, 240, 0.35);
+      --hdr: rgba(255, 255, 255, 0.72);
+      --inp: rgba(255, 255, 255, 0.80);
+      --inp-b: rgba(160, 200, 235, 0.75);
+      --amber: #A05E10;
+      --rose: #904040;
+      --r1: #4A90D9;
+      --r2: #3DAA9A;
+      --r3: #8E7DB5;
+      --lock-bg: rgba(2, 12, 35, 0.98);
+      --particle-h1: 200;
+      --particle-h2: 230;
+    }
+
+    [data-theme="dark"] {
+      --bg-a: #0d1b2e;
+      --bg-b: #112240;
+      --bg-c: #0f1e38;
+      --bg-d: #0a1628;
+      --bg-e: #081220;
+      --accent: #6DAEDB;
+      --accent2: #50B8A8;
+      --glow: rgba(109, 174, 219, 0.32);
+      --text-1: #cce0f0;
+      --text-2: #7aabca;
+      --text-3: #3a6080;
+      --glass: rgba(20, 50, 90, 0.40);
+      --glass-b: rgba(80, 140, 200, 0.22);
+      --glass-sh: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(80, 150, 220, 0.14);
+      --strip: rgba(20, 50, 90, 0.28);
+      --hdr: rgba(8, 20, 45, 0.68);
+      --inp: rgba(15, 35, 70, 0.55);
+      --inp-b: rgba(70, 130, 190, 0.30);
+      --amber: #D4952A;
+      --rose: #C07070;
+      --r1: #6DAEDB;
+      --r2: #50B8A8;
+      --r3: #9A8FC4;
+      --lock-bg: rgba(0, 3, 12, 0.99);
+      --particle-h1: 200;
+      --particle-h2: 270;
+    }
+
+    [data-theme="space"] {
+      --bg-a: #000000;
+      --bg-b: #020617;
+      --bg-c: #0a0a1a;
+      --bg-d: #050510;
+      --bg-e: #000000;
+      --accent: #00D4FF;
+      --accent2: #A855F7;
+      --glow: rgba(0, 212, 255, 0.38);
+      --text-1: #e0f4ff;
+      --text-2: #6090b0;
+      --text-3: #2a4060;
+      --glass: rgba(0, 8, 28, 0.58);
+      --glass-b: rgba(0, 212, 255, 0.14);
+      --glass-sh: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 80px rgba(0, 212, 255, 0.05), inset 0 1px 0 rgba(0, 212, 255, 0.12);
+      --strip: rgba(0, 20, 45, 0.40);
+      --hdr: rgba(0, 0, 0, 0.82);
+      --inp: rgba(0, 4, 18, 0.65);
+      --inp-b: rgba(0, 212, 255, 0.18);
+      --amber: #FBBF24;
+      --rose: #F472B6;
+      --r1: #00D4FF;
+      --r2: #A855F7;
+      --r3: #F472B6;
+      --lock-bg: rgba(0, 0, 3, 0.99);
+      --particle-h1: 180;
+      --particle-h2: 290;
+    }
+
+    :root {
+      --r-sm: 14px;
+      --r-md: 20px;
+      --r-lg: 26px;
+      --r-xl: 50px;
+      --ease: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --spring: 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --pclose: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      --popen: 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --pw: 300px;
+      --sw: 54px;
+    }
+
+    /* ══════════════════════════════════════════
+       RESET
+    ══════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Grotesk', 'Nunito', sans-serif;
+      color: var(--text-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 25%, var(--bg-c) 50%, var(--bg-d) 75%, var(--bg-e) 100%);
+      background-attachment: fixed;
+      transition: background 0.7s ease, color 0.35s ease;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    /* ══════════════════════════════════════════
+       AMBIENT BACKGROUND LAYERS
+    ══════════════════════════════════════════ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 18% 22%, var(--glow) 0%, transparent 55%),
+        radial-gradient(ellipse at 82% 78%, rgba(168, 85, 247, 0.10) 0%, transparent 55%);
+      animation: ambPulse 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambPulse {
+      from {
+        opacity: 0.55
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    [data-theme="space"] body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.2px 1.2px at 12% 10%, rgba(255, 255, 255, 0.9) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 38% 28%, rgba(0, 212, 255, 0.85) 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 68% 52%, rgba(168, 85, 247, 0.75) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 18%, rgba(255, 255, 255, 0.75) 0%, transparent 100%),
+        radial-gradient(1px 1px at 22% 72%, rgba(255, 255, 255, 0.65) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 55% 88%, rgba(0, 212, 255, 0.55) 0%, transparent 100%),
+        radial-gradient(1px 1px at 5% 48%, rgba(255, 255, 255, 0.80) 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 92% 68%, rgba(168, 85, 247, 0.70) 0%, transparent 100%),
+        radial-gradient(1px 1px at 46% 35%, rgba(255, 255, 255, 0.60) 0%, transparent 100%);
+    }
+
+    /* ══════════════════════════════════════════
+       PARTICLES
+    ══════════════════════════════════════════ */
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .p {
+      position: absolute;
+      animation: floatUp var(--dur, 14s) var(--delay, 0s) linear infinite;
+      opacity: 0;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .p.geom {
+      font-size: var(--sz, 12px);
+    }
+
+    .p.blob {
+      border-radius: 50px;
+      filter: blur(5px);
+      background: var(--glass-b);
+    }
+
+    .p.dot {
+      border-radius: 50%;
+      background: var(--dclr, rgba(135, 206, 235, 0.4));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      9% {
+        opacity: 0.55;
+      }
+
+      91% {
+        opacity: 0.38;
+      }
+
+      100% {
+        transform: translateY(-8vh) translateX(var(--drift, 25px)) rotate(var(--rot, 80deg));
+        opacity: 0;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       APP & HEADER
+    ══════════════════════════════════════════ */
+    #app {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--hdr);
+      backdrop-filter: blur(44px) saturate(160%);
+      -webkit-backdrop-filter: blur(44px) saturate(160%);
+      border-bottom: 1px solid var(--glass-b);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 58px;
+      transition: background var(--ease), border-color var(--ease);
+    }
+
+    /* LOGO */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.18rem;
+      letter-spacing: -0.4px;
+      color: var(--text-1);
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px var(--glow);
+      animation: logoFloat 7s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+    }
+
+    @keyframes logoFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateY(-5px) rotate(2deg);
+      }
+    }
+
+    /* HEADER STATS */
+    .hdr-c {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hdr-stat {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 14px;
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: var(--r-xl);
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--text-2);
+      backdrop-filter: blur(20px);
+      cursor: pointer;
+      transition: var(--ease);
+    }
+
+    .hdr-stat:hover {
+      transform: translateY(-2px);
+      background: var(--strip);
+    }
+
+    /* HEADER RIGHT */
+    .hdr-r {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: var(--r-xl);
+      backdrop-filter: blur(20px);
+    }
+
+    .theme-row label {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      color: var(--text-3);
+      padding: 0 3px;
+      text-transform: uppercase;
+    }
+
+    .th-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--spring);
+      flex-shrink: 0;
+    }
+
+    .th-btn:hover {
+      transform: scale(1.22);
+    }
+
+    .th-btn.active {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--accent);
+      transform: scale(1.12);
+    }
+
+    .th-ghibli {
+      background: linear-gradient(135deg, #87CEEB, #7EC8B8);
+    }
+
+    .th-light {
+      background: linear-gradient(135deg, #ddeeff, #4A90D9);
+    }
+
+    .th-dark {
+      background: linear-gradient(135deg, #0d1b2e, #6DAEDB);
+    }
+
+    .th-space {
+      background: linear-gradient(135deg, #000, #00D4FF 50%, #A855F7);
+    }
+
+    .hdr-inp {
+      padding: 5px 14px;
+      background: var(--inp);
+      border: 1px solid var(--inp-b);
+      border-radius: var(--r-xl);
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--text-1);
+      outline: none;
+      width: 128px;
+      transition: var(--ease);
+    }
+
+    .hdr-inp:focus {
+      box-shadow: 0 0 0 2px var(--accent);
+      border-color: var(--accent);
+    }
+
+    .ico-btn {
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.9rem;
+      color: var(--text-2);
+      transition: var(--ease);
+    }
+
+    .ico-btn:hover {
+      background: var(--strip);
+      color: var(--text-1);
+      transform: rotate(22deg);
+    }
+
+    /* ══════════════════════════════════════════
+       STAGE — contains side panels + center
+    ══════════════════════════════════════════ */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+    }
+
+    /* ══════════════════════════════════════════
+       SIDE PANELS — GLASSMORPHIC SLIDE
+    ══════════════════════════════════════════ */
+    .side-panel {
+      position: fixed;
+      top: 58px;
+      bottom: 52px;
+      /* leaves room for spotify bar */
+      width: var(--pw);
+      background: var(--glass);
+      backdrop-filter: blur(52px) saturate(180%);
+      -webkit-backdrop-filter: blur(52px) saturate(180%);
+      border: 1px solid var(--glass-b);
+      box-shadow: var(--glass-sh);
+      z-index: 50;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      /* Closed: spring close */
+      transition: transform var(--pclose) 0.18s, box-shadow var(--ease);
+    }
+
+    .side-panel::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .side-panel::-webkit-scrollbar-thumb {
+      background: var(--glass-b);
+      border-radius: 3px;
+    }
+
+    /* LEFT — normally translated so only strip shows */
+    .left-panel {
+      left: 0;
+      border-radius: 0 22px 22px 0;
+      border-left: none;
+      transform: translateX(calc(var(--sw) - var(--pw)));
+    }
+
+    .left-panel:hover {
+      transform: translateX(0);
+      transition: transform var(--popen) 0.04s, box-shadow var(--ease);
+      box-shadow: var(--glass-sh), 10px 0 44px rgba(0, 0, 0, 0.14);
+    }
+
+    /* RIGHT — normally translated so only strip shows */
+    .right-panel {
+      right: 0;
+      border-radius: 22px 0 0 22px;
+      border-right: none;
+      transform: translateX(calc(var(--pw) - var(--sw)));
+    }
+
+    .right-panel:hover {
+      transform: translateX(0);
+      transition: transform var(--popen) 0.04s, box-shadow var(--ease);
+      box-shadow: var(--glass-sh), -10px 0 44px rgba(0, 0, 0, 0.14);
+    }
+
+    /* TAB STRIP — the visible edge when collapsed */
+    .panel-tab {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: var(--sw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .left-panel .panel-tab {
+      right: 0;
+    }
+
+    .right-panel .panel-tab {
+      left: 0;
+    }
+
+    .tab-lbl {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      transition: opacity var(--ease);
+    }
+
+    .tab-arrow {
+      font-size: 0.65rem;
+      color: var(--text-3);
+      transition: opacity var(--ease), transform var(--ease);
+    }
+
+    .left-panel .tab-arrow {
+      transform: rotate(180deg);
+    }
+
+    .left-panel:hover .tab-lbl,
+    .left-panel:hover .tab-arrow,
+    .right-panel:hover .tab-lbl,
+    .right-panel:hover .tab-arrow {
+      opacity: 0;
+    }
+
+    /* PANEL INNER — fades in when panel opens */
+    .panel-inner {
+      flex: 1;
+      padding: 20px 18px;
+      opacity: 0;
+      transform: translateX(-14px);
+      transition: opacity var(--ease) 0.04s, transform var(--ease) 0.04s;
+    }
+
+    .right-panel .panel-inner {
+      transform: translateX(14px);
+    }
+
+    .left-panel:hover .panel-inner,
+    .right-panel:hover .panel-inner {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 0.38s ease 0.14s, transform 0.38s ease 0.14s;
+    }
+
+    /* ══════════════════════════════════════════
+       PANEL SECTION
+    ══════════════════════════════════════════ */
+    .psec {
+      margin-bottom: 24px;
+    }
+
+    .psec-ttl {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .psec-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 20px;
+      font-size: 0.62rem;
+      font-weight: 900;
+    }
+
+    /* ══════════════════════════════════════════
+       TASKS
+    ══════════════════════════════════════════ */
+    .task-add {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .task-inp {
+      flex: 1;
+      padding: 8px 12px;
+      background: var(--inp);
+      border: 1px solid var(--inp-b);
+      border-radius: var(--r-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-1);
+      outline: none;
+      transition: var(--ease);
+    }
+
+    .task-inp:focus {
+      box-shadow: 0 0 0 2px var(--accent);
+      border-color: var(--accent);
+    }
+
+    .pri-sel {
+      padding: 8px 5px;
+      background: var(--inp);
+      border: 1px solid var(--inp-b);
+      border-radius: var(--r-sm);
+      font-size: 0.76rem;
+      color: var(--text-1);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .add-btn {
+      padding: 8px 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: var(--r-sm);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.82rem;
+      transition: var(--spring);
+    }
+
+    .add-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 16px var(--glow);
+    }
+
+    .tlist {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .tlist::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .tlist::-webkit-scrollbar-thumb {
+      background: var(--glass-b);
+      border-radius: 3px;
+    }
+
+    .tc {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: var(--ease);
+      animation: tcIn 0.3s var(--spring);
+    }
+
+    @keyframes tcIn {
+      from {
+        opacity: 0;
+        transform: translateX(-12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .tc:hover {
+      background: var(--strip);
+      transform: translateX(5px);
+    }
+
+    .tc.done {
+      opacity: 0.45;
+    }
+
+    .tc.done .tc-lbl {
+      text-decoration: line-through;
+      color: var(--text-3);
+    }
+
+    .tc-chk {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      color: #fff;
+      transition: var(--spring);
+    }
+
+    .tc.done .tc-chk {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tc-pd {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tc-pd.high {
+      background: #FF6B6B;
+      box-shadow: 0 0 5px rgba(255, 107, 107, 0.5);
+    }
+
+    .tc-pd.medium {
+      background: #FFB347;
+    }
+
+    .tc-pd.low {
+      background: #62C874;
+    }
+
+    .tc-lbl {
+      flex: 1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .tc-del {
+      opacity: 0;
+      background: none;
+      border: none;
+      color: var(--rose);
+      font-size: 0.85rem;
+      padding: 2px 5px;
+      border-radius: 6px;
+      transition: var(--ease);
+    }
+
+    .tc:hover .tc-del {
+      opacity: 1;
+    }
+
+    .tc-del:hover {
+      background: rgba(180, 80, 80, 0.12);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-3);
+      font-size: 0.8rem;
+      padding: 18px 0;
+    }
+
+    /* ══════════════════════════════════════════
+       CALENDAR
+    ══════════════════════════════════════════ */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .cal-nb {
+      background: none;
+      border: none;
+      color: var(--text-2);
+      font-size: 1rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+      transition: var(--ease);
+    }
+
+    .cal-nb:hover {
+      background: var(--glass);
+    }
+
+    .cal-mon {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-1);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .cal-hdr {
+      text-align: center;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-3);
+      padding: 2px 0;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-2);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--ease);
+      gap: 2px;
+    }
+
+    .cal-day:hover {
+      background: var(--glass);
+    }
+
+    .cal-day.today {
+      background: var(--glass);
+      border: 1px solid var(--accent);
+      color: var(--text-1);
+      font-weight: 900;
+      animation: dayPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes dayPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 var(--glow);
+      }
+
+      50% {
+        box-shadow: 0 0 0 4px rgba(91, 164, 207, 0.12);
+      }
+    }
+
+    .cal-day.other {
+      opacity: 0.22;
+    }
+
+    .cdot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+    }
+
+    .cdot.prod {
+      background: var(--accent2);
+    }
+
+    .cdot.part {
+      background: var(--amber);
+    }
+
+    .cdot.rest {
+      background: var(--accent);
+    }
+
+    /* ══════════════════════════════════════════
+       LEADERBOARD
+    ══════════════════════════════════════════ */
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: var(--r-sm);
+      transition: var(--ease);
+    }
+
+    .lb-row:hover {
+      background: var(--strip);
+      transform: translateX(-5px);
+    }
+
+    .lb-row.me {
+      border-color: var(--accent);
+    }
+
+    .lb-rank {
+      font-size: 0.9rem;
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+      color: var(--text-3);
+    }
+
+    .lb-name {
+      flex: 1;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .lb-pts {
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--amber);
+    }
+
+    .lb-empty {
+      text-align: center;
+      color: var(--text-3);
+      font-size: 0.78rem;
+      padding: 14px 0;
+    }
+
+    /* ══════════════════════════════════════════
+       STREAK
+    ══════════════════════════════════════════ */
+    .strk-c {
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .strk-num {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .strk-sub {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-top: 3px;
+    }
+
+    .strk-ico {
+      font-size: 1.5rem;
+      display: block;
+      margin: 8px auto 2px;
+      animation: tierBob 4s ease-in-out infinite;
+    }
+
+    @keyframes tierBob {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-5px)
+      }
+    }
+
+    .strk-tier {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-1);
+    }
+
+    .tier-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .tier-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: var(--r-sm);
+      font-size: 0.7rem;
+      transition: var(--ease);
+    }
+
+    .tier-row.achieved {
+      background: var(--glass);
+    }
+
+    .tier-row.current {
+      background: var(--strip);
+      border: 1px solid var(--glass-b);
+      font-weight: 700;
+    }
+
+    .tier-bar {
+      flex: 1;
+      height: 3px;
+      background: var(--glass-b);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .tier-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 3px;
+      transition: width 1.2s ease;
+    }
+
+    .ci-btn {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: var(--r-md);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.83rem;
+      transition: var(--spring);
+    }
+
+    .ci-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 22px var(--glow);
+    }
+
+    .ci-btn:disabled {
+      opacity: 0.40;
+      cursor: not-allowed;
+    }
+
+    /* ══════════════════════════════════════════
+       TIMER CENTER — always visible
+    ══════════════════════════════════════════ */
+    .timer-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px var(--sw);
+      gap: 22px;
+      min-height: calc(100vh - 58px - 52px);
+    }
+
+    /* session tabs */
+    .sess-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: var(--r-xl);
+      backdrop-filter: blur(20px);
+    }
+
+    .sess-tab {
+      padding: 7px 18px;
+      border: none;
+      border-radius: var(--r-xl);
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--text-2);
+      transition: var(--spring);
+    }
+
+    .sess-tab.active {
+      background: var(--glass-b);
+      color: var(--text-1);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+      transform: scale(1.04);
+    }
+
+    /* task for session */
+    .sess-sel {
+      max-width: 280px;
+      width: 100%;
+      padding: 8px 16px;
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: var(--r-xl);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-1);
+      outline: none;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--ease);
+    }
+
+    /* TIMER RING */
+    .timer-wrap {
+      position: relative;
+      width: 292px;
+      height: 292px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .t-glow {
+      position: absolute;
+      width: 324px;
+      height: 324px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 72%);
+      animation: tGlowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes tGlowPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.6
+      }
+
+      50% {
+        transform: scale(1.12);
+        opacity: 1
+      }
+    }
+
+    .timer-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .rg-bg {
+      fill: none;
+      stroke: var(--glass-b);
+      stroke-width: 10;
+    }
+
+    .rg-fg {
+      fill: none;
+      stroke: url(#rGrad);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1s linear;
+      filter: drop-shadow(0 0 12px var(--glow));
+    }
+
+    /* TIMER INNER */
+    .timer-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Smooth digit display */
+    .t-digits {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 4.8rem;
+      font-weight: 700;
+      letter-spacing: -4px;
+      line-height: 1;
+      color: var(--text-1);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      text-shadow: 0 0 50px var(--glow);
+    }
+
+    .d {
+      display: inline-block;
+      transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.18s ease;
+    }
+
+    .d.flip {
+      transform: translateY(-10px) scale(0.8);
+      opacity: 0;
+    }
+
+    .t-colon {
+      opacity: 0.45;
+      margin: 0 2px;
+      animation: cBlink 1s step-start infinite;
+    }
+
+    .t-colon.still {
+      animation: none;
+      opacity: 0.45;
+    }
+
+    @keyframes cBlink {
+
+      0%,
+      100% {
+        opacity: 0.45
+      }
+
+      50% {
+        opacity: 0.15
+      }
+    }
+
+    .t-mode-lbl {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .pom-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pd {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--glass-b);
+      transition: var(--ease);
+    }
+
+    .pd.lit {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--glow);
+    }
+
+    /* Controls */
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ctrl {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--text-1);
+      transition: var(--spring);
+    }
+
+    .ctrl:hover {
+      transform: scale(1.14);
+      background: var(--strip);
+    }
+
+    .ctrl-main {
+      width: 70px;
+      height: 70px;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      color: #fff;
+      box-shadow: 0 6px 28px var(--glow);
+    }
+
+    .ctrl-main:hover {
+      box-shadow: 0 8px 38px var(--glow);
+      transform: scale(1.1);
+    }
+
+    .ctrl-main.running {
+      background: linear-gradient(135deg, #C97070, #FF8A80);
+      box-shadow: 0 6px 28px rgba(200, 112, 112, 0.5);
+    }
+
+    /* ══════════════════════════════════════════
+       SPOTIFY DOCK — bottom bar
+    ══════════════════════════════════════════ */
+    #spotDock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: var(--hdr);
+      backdrop-filter: blur(44px) saturate(180%);
+      -webkit-backdrop-filter: blur(44px) saturate(180%);
+      border-top: 1px solid var(--glass-b);
+      transition: background var(--ease), border-color var(--ease);
+    }
+
+    .sp-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 52px;
+      cursor: pointer;
+    }
+
+    .sp-bar-l {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--text-2);
+    }
+
+    .sp-dot {
+      width: 28px;
+      height: 28px;
+      background: #1DB954;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .sp-chev {
+      color: var(--text-3);
+      transition: transform var(--ease);
+    }
+
+    #spotDock.open .sp-chev {
+      transform: rotate(180deg);
+    }
+
+    .sp-body {
+      display: flex;
+      gap: 16px;
+      padding: 0 24px 14px;
+    }
+
+    #spotDock:not(.open) .sp-body {
+      display: none;
+    }
+
+    .sp-frame {
+      flex: 1;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .sp-frame iframe {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .sp-side {
+      width: 200px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sp-side h4 {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .pl-chip {
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-2);
+      text-align: left;
+      transition: var(--ease);
+    }
+
+    .pl-chip:hover {
+      background: var(--strip);
+      transform: translateX(4px);
+    }
+
+    .pl-chip.active {
+      border-color: #1DB954;
+      color: #1DB954;
+      background: rgba(29, 185, 84, 0.08);
+    }
+
+    .cust-pl {
+      display: flex;
+      gap: 5px;
+    }
+
+    .cust-pl input {
+      flex: 1;
+      padding: 5px 9px;
+      background: var(--inp);
+      border: 1px solid var(--inp-b);
+      border-radius: var(--r-sm);
+      font-size: 0.7rem;
+      color: var(--text-1);
+      outline: none;
+    }
+
+    .cust-pl button {
+      padding: 5px 9px;
+      background: #1DB954;
+      border: none;
+      border-radius: var(--r-sm);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      transition: var(--spring);
+    }
+
+    .cust-pl button:hover {
+      transform: scale(1.09);
+    }
+
+    /* ══════════════════════════════════════════
+       LOCK OVERLAY — full screen glassmorphic
+    ══════════════════════════════════════════ */
+    #lockOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: var(--lock-bg);
+      backdrop-filter: blur(32px) saturate(110%);
+      -webkit-backdrop-filter: blur(32px) saturate(110%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      animation: lockIn 0.55s ease;
+    }
+
+    #lockOverlay.off {
+      display: none;
+    }
+
+    @keyframes lockIn {
+      from {
+        opacity: 0;
+        transform: scale(1.04)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .lock-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: rgba(255, 255, 255, 0.15);
+      text-transform: uppercase;
+    }
+
+    .lock-ico {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px var(--glow);
+      animation: lockPulse 3.5s ease-in-out infinite;
+    }
+
+    .lock-ico svg {
+      width: 30px;
+      height: 30px;
+      fill: #fff;
+    }
+
+    @keyframes lockPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 40px var(--glow)
+      }
+
+      50% {
+        box-shadow: 0 0 90px var(--glow)
+      }
+    }
+
+    .lock-mode-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.30);
+    }
+
+    .lock-t {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 6.2rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -5px;
+      line-height: 1;
+      text-shadow: 0 0 70px var(--glow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lock-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 22px 30px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 22px;
+      min-width: 260px;
+    }
+
+    .lock-box p {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.35);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .lock-pw-inp {
+      width: 100%;
+      padding: 10px 16px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      letter-spacing: 5px;
+      transition: var(--ease);
+    }
+
+    .lock-pw-inp:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--glow);
+    }
+
+    .lock-pw-inp.shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: none
+      }
+
+      20%,
+      60% {
+        transform: translateX(-7px)
+      }
+
+      40%,
+      80% {
+        transform: translateX(7px)
+      }
+    }
+
+    .lock-err {
+      font-size: 0.72rem;
+      color: #FF6B6B;
+      font-weight: 700;
+      min-height: 15px;
+    }
+
+    .lock-unlock-btn {
+      width: 100%;
+      padding: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      transition: var(--spring);
+    }
+
+    .lock-unlock-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px var(--glow);
+    }
+
+    /* ══════════════════════════════════════════
+       NOTIFICATIONS & POPUPS
+    ══════════════════════════════════════════ */
+    .notif {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      backdrop-filter: blur(22px);
+      border-radius: var(--r-xl);
+      padding: 9px 20px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      color: var(--text-1);
+      z-index: 800;
+      pointer-events: none;
+      box-shadow: var(--glass-sh);
+      animation: notifAnim 3.3s ease-in-out forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes notifAnim {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-14px);
+      }
+
+      10% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      82% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-14px);
+      }
+    }
+
+    .pts-pop {
+      position: fixed;
+      top: 70px;
+      right: 28px;
+      z-index: 800;
+      padding: 8px 18px;
+      background: linear-gradient(135deg, var(--amber), var(--accent));
+      color: #fff;
+      border-radius: var(--r-xl);
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 24px var(--glow);
+      animation: ptsPop 2.3s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes ptsPop {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.7);
+      }
+
+      20% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      70% {
+        opacity: 1;
+        transform: translateY(-12px);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-26px) scale(0.9);
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       SESSION ANIMATIONS
+    ══════════════════════════════════════════ */
+    #anim {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bloom {
+      position: relative;
+      width: 150px;
+      height: 150px;
+    }
+
+    .petal {
+      position: absolute;
+      width: 12px;
+      height: 28px;
+      background: linear-gradient(to bottom, rgba(200, 225, 255, 0.8), rgba(150, 200, 255, 0.6));
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      top: 50%;
+      left: 50%;
+      transform-origin: bottom center;
+      animation: petalB 0.9s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes petalB {
+      0% {
+        transform: translateX(-50%) translateY(-100%) scale(0) rotate(var(--a));
+        opacity: 0;
+      }
+
+      40% {
+        opacity: 0.75;
+      }
+
+      100% {
+        transform: translateX(-50%) translateY(calc(-100% - 55px)) scale(1) rotate(var(--a));
+        opacity: 0;
+      }
+    }
+
+    .sparkB {
+      position: fixed;
+      z-index: 601;
+      pointer-events: none;
+      animation: sparkO 0.88s ease-out var(--d) forwards;
+      opacity: 0;
+    }
+
+    @keyframes sparkO {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1);
+      }
+    }
+
+    .leafD {
+      position: fixed;
+      z-index: 601;
+      pointer-events: none;
+      animation: leafDA 1.9s ease-out var(--d, 0s) forwards;
+    }
+
+    @keyframes leafDA {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.35);
+      }
+    }
+
+    .conf {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      z-index: 700;
+      pointer-events: none;
+      animation: confF var(--dur) ease-out forwards;
+    }
+
+    @keyframes confF {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--ex), var(--ey)) rotate(var(--er));
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       MODALS
+    ══════════════════════════════════════════ */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .overlay.off {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .modal {
+      background: var(--glass);
+      backdrop-filter: blur(55px) saturate(200%);
+      -webkit-backdrop-filter: blur(55px) saturate(200%);
+      border: 1px solid var(--glass-b);
+      border-radius: 26px;
+      padding: 36px 38px;
+      max-width: 370px;
+      width: 90%;
+      text-align: center;
+      box-shadow: var(--glass-sh);
+      animation: modalIn 0.42s var(--spring);
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(18px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .modal-ico {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 12px;
+      animation: icoIn 0.5s var(--spring);
+    }
+
+    @keyframes icoIn {
+      from {
+        transform: scale(0) rotate(-180deg)
+      }
+
+      to {
+        transform: none
+      }
+    }
+
+    .modal-ttl {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--text-1);
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      color: var(--text-2);
+      font-size: 0.87rem;
+      line-height: 1.65;
+    }
+
+    .modal-btn {
+      margin-top: 18px;
+      padding: 10px 26px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: var(--r-xl);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      transition: var(--spring);
+    }
+
+    .modal-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 5px 18px var(--glow);
+    }
+
+    .modal-btn.sec {
+      background: var(--glass);
+      color: var(--text-1);
+      border: 1px solid var(--glass-b);
+    }
+
+    .modal-btn.danger {
+      background: linear-gradient(135deg, var(--rose), #FF8A80);
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .set-g {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+      text-align: left;
+    }
+
+    .set-i {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .set-l {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .set-n {
+      padding: 7px 10px;
+      background: var(--inp);
+      border: 1px solid var(--inp-b);
+      border-radius: var(--r-sm);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-1);
+      outline: none;
+      width: 100%;
+    }
+
+    .set-n:focus {
+      border-color: var(--accent);
+    }
+
+    .lock-setup-inp {
+      width: 100%;
+      padding: 10px 14px;
+      margin-top: 12px;
+      background: var(--inp);
+      border: 1px solid var(--inp-b);
+      border-radius: var(--r-sm);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-1);
+      outline: none;
+      text-align: center;
+      letter-spacing: 3px;
+    }
+
+    .lock-setup-inp:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--glow);
+    }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width:640px) {
+      :root {
+        --pw: 275px;
+        --sw: 46px;
+      }
+
+      .t-digits {
+        font-size: 3.6rem;
+      }
+
+      .lock-t {
+        font-size: 4rem;
+      }
+
+      .sp-body {
+        flex-direction: column;
+      }
+
+      .sp-side {
+        width: 100%;
+      }
+
+      header {
+        padding: 0 14px;
+      }
+
+      .hdr-inp {
+        width: 108px;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--glass-b);
+      border-radius: 4px;
+    }
+
+    .off {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PARTICLES -->
+  <div id="particles"></div>
+
+  <!-- ═══════════════════════ APP ═══════════════════════ -->
+  <div id="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" />
+          </svg>
+        </div>
+        <span>Promogo</span>
+      </div>
+
+      <div class="hdr-c">
+        <div class="hdr-stat"><span>★</span><span id="ptsDisp">0 pts</span></div>
+        <div class="hdr-stat"><span>◆</span><span id="strkDisp">0 days</span></div>
+      </div>
+
+      <div class="hdr-r">
+        <div class="theme-row">
+          <label>Theme</label>
+          <button class="th-btn th-ghibli active" id="th-ghibli" onclick="setTheme('ghibli')" title="Ghibli"></button>
+          <button class="th-btn th-light" id="th-light" onclick="setTheme('light')" title="Light"></button>
+          <button class="th-btn th-dark" id="th-dark" onclick="setTheme('dark')" title="Dark"></button>
+          <button class="th-btn th-space" id="th-space" onclick="setTheme('space')" title="Space"></button>
+        </div>
+        <input class="hdr-inp" id="usernameInp" placeholder="Your name…" maxlength="20" />
+        <button class="ico-btn" onclick="openSettings()" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- STAGE -->
+    <div class="stage">
+
+      <!-- LEFT PANEL (hover to expand) -->
+      <div class="side-panel left-panel">
+        <div class="panel-tab">
+          <span class="tab-lbl">Tasks · Cal</span>
+          <span class="tab-arrow">›</span>
+        </div>
+        <div class="panel-inner">
+
+          <!-- TASKS -->
+          <div class="psec">
+            <div class="psec-ttl">
+              Tasks
+              <span class="psec-badge" id="taskCnt">0</span>
+            </div>
+            <div class="task-add">
+              <input class="task-inp" id="taskInp" placeholder="Add a task…" />
+              <select class="pri-sel" id="priSel">
+                <option value="high">H</option>
+                <option value="medium" selected>M</option>
+                <option value="low">L</option>
+              </select>
+              <button class="add-btn" onclick="addTask()">+</button>
+            </div>
+            <div class="tlist" id="taskList">
+              <div class="empty-msg">No tasks yet.</div>
+            </div>
+          </div>
+
+          <!-- CALENDAR -->
+          <div class="psec">
+            <div class="psec-ttl">Calendar</div>
+            <div class="cal-nav">
+              <button class="cal-nb" onclick="calMonth(-1)">‹</button>
+              <span class="cal-mon" id="calLbl">July 2026</span>
+              <button class="cal-nb" onclick="calMonth(1)">›</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TIMER CENTER -->
+      <div class="timer-center">
+
+        <div class="sess-tabs">
+          <button class="sess-tab active" id="tabWork" onclick="setMode('work')">Focus</button>
+          <button class="sess-tab" id="tabShort" onclick="setMode('short')">Short Break</button>
+          <button class="sess-tab" id="tabLong" onclick="setMode('long')">Long Break</button>
+        </div>
+
+        <select class="sess-sel" id="sessTask">
+          <option value="">Select task for this session…</option>
+        </select>
+
+        <!-- RING -->
+        <div class="timer-wrap">
+          <div class="t-glow"></div>
+          <svg class="timer-svg" viewBox="0 0 292 292" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="rGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop id="rg1" offset="0%" stop-color="#87CEEB" />
+                <stop id="rg2" offset="50%" stop-color="#7EC8B8" />
+                <stop id="rg3" offset="100%" stop-color="#B8A9C9" />
+              </linearGradient>
+            </defs>
+            <circle class="rg-bg" cx="146" cy="146" r="123" />
+            <circle class="rg-fg" id="ring" cx="146" cy="146" r="123" stroke-dasharray="772.8" stroke-dashoffset="0" />
+          </svg>
+          <div class="timer-inner">
+            <div class="t-digits">
+              <span class="d" id="d0">2</span><span class="d" id="d1">5</span><span class="t-colon still"
+                id="tcolon">:</span><span class="d" id="d2">0</span><span class="d" id="d3">0</span>
+            </div>
+            <div class="t-mode-lbl" id="timerLbl">FOCUS TIME</div>
+            <div class="pom-dots" id="pomDots"></div>
+          </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="ctrl-row">
+          <button class="ctrl" onclick="resetTimer()" title="Reset (R)">↺</button>
+          <button class="ctrl ctrl-main" id="mainBtn" onclick="toggleTimer()">▶</button>
+          <button class="ctrl" onclick="skipSess()" title="Skip (S)">⏭</button>
+        </div>
+
+      </div><!-- /timer-center -->
+
+      <!-- RIGHT PANEL (hover to expand) -->
+      <div class="side-panel right-panel">
+        <div class="panel-tab">
+          <span class="tab-lbl">Board · Streak</span>
+          <span class="tab-arrow">‹</span>
+        </div>
+        <div class="panel-inner">
+
+          <!-- LEADERBOARD -->
+          <div class="psec">
+            <div class="psec-ttl">Leaderboard</div>
+            <div class="lb-list" id="lbList">
+              <div class="lb-empty">Complete sessions to rank up.</div>
+            </div>
+          </div>
+
+          <!-- STREAK -->
+          <div class="psec">
+            <div class="psec-ttl">Daily Streak</div>
+            <div class="strk-c">
+              <div class="strk-num" id="strkNum">0</div>
+              <div class="strk-sub">Day Streak</div>
+              <span class="strk-ico" id="strkIco">—</span>
+              <div class="strk-tier" id="strkTier">—</div>
+            </div>
+            <div class="tier-rows" id="tierRows"></div>
+            <button class="ci-btn" id="ciBtn" onclick="doCheckin()">Check In</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /stage -->
+  </div><!-- /app -->
+
+  <!-- SPOTIFY DOCK -->
+  <div id="spotDock">
+    <div class="sp-bar" onclick="toggleSp()">
+      <div class="sp-bar-l">
+        <div class="sp-dot">♪</div>
+        <span id="spLabel">Music — click to expand</span>
+      </div>
+      <span class="sp-chev">▲</span>
+    </div>
+    <div class="sp-body">
+      <div class="sp-frame">
+        <iframe id="spFrame"
+          src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0" height="152"
+          frameborder="0" allowfullscreen
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+      <div class="sp-side">
+        <h4>Playlists</h4>
+        <button class="pl-chip active" id="pl-lofi" onclick="loadPl('37i9dQZF1DWWQRwui0ExPn','pl-lofi')">Lofi
+          Beats</button>
+        <button class="pl-chip" id="pl-ghibli" onclick="loadPl('37i9dQZF1DX4PP3DA4J0N8','pl-ghibli')">Ghibli
+          Vibes</button>
+        <button class="pl-chip" id="pl-nature" onclick="loadPl('37i9dQZF1DX4sWSpwq3LiO','pl-nature')">Nature
+          Sounds</button>
+        <button class="pl-chip" id="pl-piano" onclick="loadPl('37i9dQZF1DX7K31D69s4M1','pl-piano')">Peaceful
+          Piano</button>
+        <h4 style="margin-top:5px">Custom</h4>
+        <div class="cust-pl">
+          <input id="custPl" placeholder="Spotify URL…" />
+          <button onclick="loadCustPl()">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANIMATION CONTAINER -->
+  <div id="anim"></div>
+
+  <!-- ═══════════ LOCK OVERLAY ═══════════ -->
+  <div id="lockOverlay" class="off">
+    <div class="lock-brand">PROMOGO</div>
+    <div class="lock-ico">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+      </svg>
+    </div>
+    <div class="lock-mode-lbl" id="lockModeLbl">FOCUS SESSION</div>
+    <div class="lock-t" id="lockTimerDisp">25:00</div>
+    <div class="lock-box">
+      <p>Enter password to unlock early</p>
+      <input class="lock-pw-inp" id="lockPwInp" type="password" placeholder="••••••" maxlength="20" />
+      <div class="lock-err" id="lockErr"></div>
+      <button class="lock-unlock-btn" onclick="tryUnlock()">Unlock Workspace</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ MODALS ═══════════ -->
+
+  <!-- Session Complete -->
+  <div class="overlay off" id="sessComplModal">
+    <div class="modal">
+      <span class="modal-ico" id="scIco">◆</span>
+      <div class="modal-ttl" id="scTtl">Session Complete</div>
+      <div class="modal-body" id="scBody">Well done.</div>
+      <button class="modal-btn" onclick="closeModal('sessComplModal'); startNext()">Continue</button>
+    </div>
+  </div>
+
+  <!-- Reward -->
+  <div class="overlay off" id="rewardModal">
+    <div class="modal">
+      <span class="modal-ico" id="rwIco">◈</span>
+      <div class="modal-ttl" id="rwTtl">Streak Milestone</div>
+      <div class="modal-body" id="rwBody">New tier unlocked.</div>
+      <button class="modal-btn" onclick="closeModal('rewardModal')">Claim</button>
+    </div>
+  </div>
+
+  <!-- Check-In -->
+  <div class="overlay off" id="ciModal">
+    <div class="modal">
+      <span class="modal-ico">◇</span>
+      <div class="modal-ttl">Checked In</div>
+      <div class="modal-body">Streak maintained, <span id="ciName">Traveler</span>. Keep the momentum.<br><br><b>+3
+          bonus points</b></div>
+      <button class="modal-btn" onclick="closeModal('ciModal')">Let's Go</button>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="overlay off" id="settingsModal">
+    <div class="modal">
+      <span class="modal-ico">◈</span>
+      <div class="modal-ttl">Timer Settings</div>
+      <div class="set-g">
+        <div class="set-i"><label class="set-l">Focus (min)</label><input type="number" class="set-n" id="setWork"
+            value="25" min="1" max="90" /></div>
+        <div class="set-i"><label class="set-l">Short Break</label><input type="number" class="set-n" id="setShort"
+            value="5" min="1" max="30" /></div>
+        <div class="set-i"><label class="set-l">Long Break</label> <input type="number" class="set-n" id="setLong"
+            value="15" min="1" max="60" /></div>
+        <div class="set-i"><label class="set-l">Long After #</label><input type="number" class="set-n" id="setLA"
+            value="4" min="2" max="8" /></div>
+      </div>
+      <div class="modal-btns">
+        <button class="modal-btn" onclick="saveSettings()">Save</button>
+        <button class="modal-btn danger" onclick="closeModal('settingsModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lock Setup -->
+  <div class="overlay off" id="lockSetupModal">
+    <div class="modal">
+      <span class="modal-ico">◈</span>
+      <div class="modal-ttl">Set Workspace Lock</div>
+      <div class="modal-body">Your workspace will lock during this focus session. Enter a password to unlock early, or
+        leave blank for a lock without a password (auto-unlocks when session ends).</div>
+      <input class="lock-setup-inp" id="lockPwSetup" type="password" placeholder="Password (optional)" maxlength="20" />
+      <div class="modal-btns">
+        <button class="modal-btn" onclick="confirmLockStart()">Start Session</button>
+        <button class="modal-btn sec" onclick="closeModal('lockSetupModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ JAVASCRIPT ═══════════ -->
+  <script>
+    /* ─── CONSTANTS ─── */
+    const TIERS = [
+      { name: 'Seedling', ico: '◉', days: 1 }, { name: 'Sprout', ico: '◈', days: 3 },
+      { name: 'Blossom', ico: '◆', days: 7 }, { name: 'Grove', ico: '◇', days: 14 },
+      { name: 'Summit', ico: '◬', days: 30 },
+    ];
+    const CIRC_R = 2 * Math.PI * 123; // 772.8
+
+    const THEME_PARTICLES = {
+      ghibli: { syms: ['⬡', '○', '◌', '∘', '·'], dotH: [175, 240], blob: 'rgba(255,255,255,0.38)' },
+      light: { syms: ['○', '◌', '·', '∘', '⬢'], dotH: [200, 230], blob: 'rgba(255,255,255,0.65)' },
+      dark: { syms: ['◌', '∘', '·', '○', '⬡'], dotH: [200, 270], blob: 'rgba(40,70,120,0.32)' },
+      space: { syms: ['·', '∙', '◦', '·', '·'], dotH: [180, 290], blob: 'rgba(0,212,255,0.04)', stars: true },
+    };
+    const THEME_RING = {
+      ghibli: ['#87CEEB', '#7EC8B8', '#B8A9C9'],
+      light: ['#4A90D9', '#3DAA9A', '#8E7DB5'],
+      dark: ['#6DAEDB', '#50B8A8', '#9A8FC4'],
+      space: ['#00D4FF', '#A855F7', '#F472B6'],
+    };
+
+    /* ─── STATE ─── */
+    const S = {
+      timer: { mode: 'work', dur: { work: 25 * 60, short: 5 * 60, long: 15 * 60 }, remaining: 25 * 60, total: 25 * 60, running: false, ivl: null, pomCount: 0, longAfter: 4 },
+      tasks: [], cal: {}, lb: [],
+      user: { name: 'Traveler', pts: 0, streak: 0, lastActive: null, checkedIn: false, theme: 'ghibli' },
+      ui: { calMon: new Date() },
+      nextMode: 'short',
+      lock: { password: null, active: false },
+    };
+
+    /* ─── STORAGE ─── */
+    function save() {
+      try { localStorage.setItem('pmg2', JSON.stringify({ tasks: S.tasks, cal: S.cal, lb: S.lb, user: S.user, dur: S.timer.dur, longAfter: S.timer.longAfter })); } catch (e) { }
+    }
+    function load() {
+      try {
+        const d = JSON.parse(localStorage.getItem('pmg2') || localStorage.getItem('pmg') || '{}');
+        if (d.tasks) S.tasks = d.tasks;
+        if (d.cal) S.cal = d.cal;
+        if (d.lb) S.lb = d.lb;
+        if (d.user) Object.assign(S.user, d.user);
+        if (d.dur) Object.assign(S.timer.dur, d.dur);
+        if (d.longAfter) S.timer.longAfter = d.longAfter;
+      } catch (e) { }
+    }
+
+    /* ─── UTILS ─── */
+    function dateKey(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function fmt(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+    function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+    function notif(msg) {
+      document.querySelectorAll('.notif').forEach(e => e.remove());
+      const el = document.createElement('div'); el.className = 'notif'; el.textContent = msg;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 3500);
+    }
+    function ptsPopup(n) {
+      const el = document.createElement('div'); el.className = 'pts-pop'; el.textContent = `+${n} pts`;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 2400);
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('off'); }
+
+    /* ─── AUDIO ─── */
+    function chime(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const freqs = type === 'start' ? [523, 659, 784] : [784, 1047, 1319, 1047, 784];
+        freqs.forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.connect(g); g.connect(ctx.destination);
+          o.type = 'sine'; o.frequency.value = f;
+          const t = ctx.currentTime + i * 0.16;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.2, t + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+          o.start(t); o.stop(t + 0.55);
+        });
+      } catch (e) { }
+    }
+
+    /* ─── PARTICLES ─── */
+    function initParticles() {
+      const theme = document.documentElement.getAttribute('data-theme') || 'ghibli';
+      initParticlesForTheme(theme);
+    }
+    function initParticlesForTheme(theme) {
+      const pc = document.getElementById('particles');
+      pc.innerHTML = '';
+      const cfg = THEME_PARTICLES[theme] || THEME_PARTICLES.ghibli;
+      const [h1, h2] = cfg.dotH;
+
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('div'); el.classList.add('p', 'geom');
+        el.textContent = cfg.syms[i % cfg.syms.length];
+        el.style.color = `hsla(${h1 + Math.random() * (h2 - h1)},55%,72%,${theme === 'space' ? 0.7 : 0.5})`;
+        setP(el); pc.appendChild(el);
+      }
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('div'); el.classList.add('p', 'blob');
+        const bw = 18 + Math.random() * 28;
+        el.style.width = bw + 'px'; el.style.height = (bw * 0.5) + 'px';
+        el.style.background = cfg.blob;
+        if (theme === 'space') el.style.filter = 'blur(8px)';
+        setP(el); pc.appendChild(el);
+      }
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('div'); el.classList.add('p', 'dot');
+        const h = h1 + Math.random() * (h2 - h1);
+        const a = theme === 'space' ? 0.85 : 0.45;
+        const sz = 3 + Math.random() * 5;
+        el.style.setProperty('--dclr', `hsla(${h},${theme === 'space' ? 100 : 55}%,${theme === 'space' ? 70 : 68}%,${a})`);
+        el.style.width = sz + 'px'; el.style.height = sz + 'px';
+        setP(el); pc.appendChild(el);
+      }
+      if (theme === 'space') {
+        for (let i = 0; i < 5; i++) {
+          const el = document.createElement('div');
+          const w = 30 + Math.random() * 55;
+          el.style.cssText = `position:absolute;width:${w}px;height:1px;background:linear-gradient(90deg,rgba(0,212,255,0.7),transparent);border-radius:2px;`;
+          setP(el); pc.appendChild(el);
+        }
+      }
+    }
+    function setP(el) {
+      const dur = 12 + Math.random() * 18, del = Math.random() * 15;
+      el.style.left = `${Math.random() * 100}%`;
+      el.style.setProperty('--dur', `${dur}s`);
+      el.style.setProperty('--delay', `${del}s`);
+      el.style.setProperty('--drift', `${(Math.random() - 0.5) * 210}px`);
+      el.style.setProperty('--rot', `${(Math.random() - 0.5) * 360}deg`);
+      el.style.setProperty('--sz', `${11 + Math.random() * 11}px`);
+    }
+
+    /* ─── TIMER DISPLAY ─── */
+    function updateDigits(str) {
+      // str format "MM:SS"
+      [['d0', str[0]], ['d1', str[1]], ['d2', str[3]], ['d3', str[4]]].forEach(([id, ch]) => {
+        const el = document.getElementById(id);
+        if (!el || el.textContent === ch) return;
+        el.classList.add('flip');
+        setTimeout(() => { el.textContent = ch; el.classList.remove('flip'); }, 160);
+      });
+    }
+    function updateRing() {
+      const f = S.timer.remaining / S.timer.total;
+      document.getElementById('ring').style.strokeDashoffset = `${CIRC_R * (1 - f)}`;
+    }
+    function updateDisp() {
+      const s = fmt(S.timer.remaining);
+      updateDigits(s);
+      updateRing();
+      const lt = document.getElementById('lockTimerDisp');
+      if (lt) lt.textContent = s;
+      document.title = S.timer.running ? `${s} — Promogo` : 'Promogo — Deep Focus';
+    }
+
+    /* ─── MODE ─── */
+    const MODE_LABELS = { work: 'FOCUS TIME', short: 'SHORT BREAK', long: 'LONG BREAK' };
+
+    function setMode(m) {
+      if (S.timer.running) return;
+      S.timer.mode = m; S.timer.remaining = S.timer.dur[m]; S.timer.total = S.timer.dur[m];
+      document.querySelectorAll('.sess-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab' + (m === 'work' ? 'Work' : m === 'short' ? 'Short' : 'Long')).classList.add('active');
+      document.getElementById('timerLbl').textContent = MODE_LABELS[m];
+      document.getElementById('tcolon').className = 't-colon still';
+      applyRingColors(document.documentElement.getAttribute('data-theme') || 'ghibli');
+      updateDisp();
+    }
+    function applyRingColors(theme) {
+      const [c1, c2, c3] = THEME_RING[theme] || THEME_RING.ghibli;
+      document.getElementById('rg1')?.setAttribute('stop-color', c1);
+      document.getElementById('rg2')?.setAttribute('stop-color', c2);
+      document.getElementById('rg3')?.setAttribute('stop-color', c3);
+    }
+
+    /* ─── TIMER CONTROL ─── */
+    function toggleTimer() { S.timer.running ? pauseTimer() : promptStart(); }
+
+    function promptStart() {
+      if (S.timer.mode === 'work') {
+        document.getElementById('lockPwSetup').value = '';
+        document.getElementById('lockSetupModal').classList.remove('off');
+      } else { startTimer(); }
+    }
+    function confirmLockStart() {
+      S.lock.password = document.getElementById('lockPwSetup').value.trim() || null;
+      closeModal('lockSetupModal');
+      startTimer();
+    }
+
+    function startTimer() {
+      S.timer.running = true;
+      const btn = document.getElementById('mainBtn');
+      btn.textContent = '⏸'; btn.classList.add('running');
+      document.getElementById('tcolon').className = 't-colon';
+      chime('start'); animStart();
+
+      if (S.timer.mode === 'work' && !S.lock.active) {
+        S.lock.active = true;
+        document.getElementById('lockModeLbl').textContent = MODE_LABELS[S.timer.mode];
+        document.getElementById('lockTimerDisp').textContent = fmt(S.timer.remaining);
+        document.getElementById('lockOverlay').classList.remove('off');
+        document.getElementById('lockErr').textContent = '';
+        document.getElementById('lockPwInp').value = '';
+      }
+
+      S.timer.ivl = setInterval(() => { S.timer.remaining--; updateDisp(); if (S.timer.remaining <= 0) completeSession(); }, 1000);
+    }
+
+    function pauseTimer() {
+      S.timer.running = false;
+      clearInterval(S.timer.ivl); S.timer.ivl = null;
+      document.getElementById('mainBtn').textContent = '▶';
+      document.getElementById('mainBtn').classList.remove('running');
+      document.getElementById('tcolon').className = 't-colon still';
+      animStop(); document.title = 'Promogo — Deep Focus';
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      S.timer.remaining = S.timer.dur[S.timer.mode]; S.timer.total = S.timer.dur[S.timer.mode];
+      updateDisp();
+      if (S.lock.active) { S.lock.active = false; S.lock.password = null; document.getElementById('lockOverlay').classList.add('off'); }
+    }
+
+    function skipSess() {
+      pauseTimer();
+      if (S.lock.active) { S.lock.active = false; S.lock.password = null; document.getElementById('lockOverlay').classList.add('off'); }
+      if (S.timer.mode === 'work') { S.timer.pomCount++; buildDots(); setMode(S.timer.pomCount % S.timer.longAfter === 0 ? 'long' : 'short'); }
+      else setMode('work');
+    }
+
+    function completeSession() {
+      clearInterval(S.timer.ivl); S.timer.ivl = null; S.timer.running = false;
+      document.getElementById('mainBtn').textContent = '▶'; document.getElementById('mainBtn').classList.remove('running');
+      document.getElementById('tcolon').className = 't-colon still';
+      animStop(); chime('complete'); document.title = 'Promogo — Deep Focus';
+      // Auto-unlock
+      if (S.lock.active) { S.lock.active = false; S.lock.password = null; document.getElementById('lockOverlay').classList.add('off'); }
+
+      if (S.timer.mode === 'work') {
+        S.timer.pomCount++; buildDots();
+        const today = dateKey();
+        if (!S.cal[today]) S.cal[today] = { poms: 0, tasks: 0 };
+        S.cal[today].poms++;
+        const bonus = 10 + (S.user.streak * 2); S.user.pts += bonus; ptsPopup(bonus);
+        updateStreak(); updateLB(); renderCal(); save(); updateHdr();
+        S.nextMode = S.timer.pomCount % S.timer.longAfter === 0 ? 'long' : 'short';
+        document.getElementById('scIco').textContent = '◆';
+        document.getElementById('scTtl').textContent = 'Session Complete';
+        document.getElementById('scBody').textContent = `+${bonus} points. ${S.nextMode === 'long' ? 'Long break time.' : 'Short break time.'}`;
+        document.getElementById('sessComplModal').classList.remove('off');
+        S.timer.mode = S.nextMode;
+      } else {
+        document.getElementById('scIco').textContent = '○';
+        document.getElementById('scTtl').textContent = 'Break Complete';
+        document.getElementById('scBody').textContent = 'Ready to refocus?';
+        document.getElementById('sessComplModal').classList.remove('off');
+        S.timer.mode = 'work';
+      }
+    }
+    function startNext() { setMode(S.timer.mode); }
+
+    function buildDots() {
+      const c = document.getElementById('pomDots'); c.innerHTML = '';
+      const la = S.timer.longAfter, lit = S.timer.pomCount % la;
+      for (let i = 0; i < la; i++) { const d = document.createElement('div'); d.className = 'pd' + (i < lit ? ' lit' : ''); c.appendChild(d); }
+    }
+
+    /* ─── LOCK ─── */
+    function tryUnlock() {
+      const inp = document.getElementById('lockPwInp').value;
+      const err = document.getElementById('lockErr');
+      if (!S.lock.password) {
+        if (!S.timer.running) { doUnlock(); return; }
+        err.textContent = 'Pause the timer first, or wait for it to end.'; return;
+      }
+      if (inp === S.lock.password) { doUnlock(); }
+      else {
+        err.textContent = 'Incorrect password.';
+        document.getElementById('lockPwInp').value = '';
+        const el = document.getElementById('lockPwInp');
+        el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 500);
+      }
+    }
+    function doUnlock() {
+      S.lock.active = false; S.lock.password = null;
+      document.getElementById('lockOverlay').classList.add('off');
+      if (S.timer.running) pauseTimer();
+    }
+    document.getElementById('lockPwInp').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+
+    /* ─── ANIMATIONS ─── */
+    function animStart() {
+      const c = document.getElementById('anim'); c.innerHTML = '';
+      const b = document.createElement('div'); b.className = 'bloom';
+      for (let i = 0; i < 12; i++) { const p = document.createElement('div'); p.className = 'petal'; p.style.setProperty('--a', `${(i / 12) * 360}deg`); p.style.animationDelay = `${i * 0.055}s`; b.appendChild(p); }
+      c.appendChild(b);
+      for (let i = 0; i < 14; i++) {
+        const sp = document.createElement('div'); sp.className = 'sparkB';
+        sp.textContent = '·'; sp.style.fontSize = `${7 + Math.random() * 7}px`;
+        sp.style.color = `hsla(${190 + Math.random() * 110},70%,72%,0.95)`;
+        sp.style.left = '50%'; sp.style.top = '48%';
+        const ang = (i / 14) * 360, dist = 55 + Math.random() * 75;
+        sp.style.setProperty('--dx', `${Math.cos(ang * Math.PI / 180) * dist}px`);
+        sp.style.setProperty('--dy', `${Math.sin(ang * Math.PI / 180) * dist}px`);
+        sp.style.setProperty('--d', `${i * 0.042}s`);
+        document.body.appendChild(sp); setTimeout(() => sp.remove(), 1100);
+      }
+      setTimeout(() => c.innerHTML = '', 1300);
+    }
+    function animStop() {
+      const syms = ['◦', '∘', '·', '○', '◌', '∙'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('div'); el.className = 'leafD';
+        el.textContent = syms[i % syms.length];
+        el.style.fontSize = `${9 + Math.random() * 8}px`;
+        el.style.color = `hsla(${180 + Math.random() * 80},58%,72%,0.7)`;
+        el.style.left = `${22 + Math.random() * 56}%`; el.style.top = `${28 + Math.random() * 38}%`;
+        el.style.setProperty('--dx', `${(Math.random() - 0.5) * 260}px`);
+        el.style.setProperty('--dy', `${65 + Math.random() * 200}px`);
+        el.style.setProperty('--r', `${(Math.random() - 0.5) * 580}deg`);
+        el.style.setProperty('--d', `${Math.random() * 0.3}s`);
+        document.body.appendChild(el); setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    /* ─── TASKS ─── */
+    function addTask() {
+      const inp = document.getElementById('taskInp'); const txt = inp.value.trim();
+      if (!txt) { inp.focus(); return; }
+      S.tasks.push({ id: Date.now(), text: txt, pri: document.getElementById('priSel').value, done: false, date: dateKey() });
+      inp.value = ''; renderTasks(); updateTaskSel(); save();
+    }
+    function toggleTask(id) {
+      const t = S.tasks.find(t => t.id === id); if (!t || t.done) return;
+      t.done = true; S.user.pts += 5; ptsPopup(5);
+      const today = dateKey(); if (!S.cal[today]) S.cal[today] = { poms: 0, tasks: 0 }; S.cal[today].tasks++;
+      spawnConf(); updateLB(); renderTasks(); updateTaskSel(); renderCal(); save(); updateHdr();
+    }
+    function delTask(id) { S.tasks = S.tasks.filter(t => t.id !== id); renderTasks(); updateTaskSel(); save(); }
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      const cnt = document.getElementById('taskCnt');
+      const active = S.tasks.filter(t => !t.done); cnt.textContent = active.length;
+      if (!S.tasks.length) { list.innerHTML = '<div class="empty-msg">No tasks yet.</div>'; return; }
+      const ord = { high: 0, medium: 1, low: 2 };
+      const sorted = [...S.tasks].sort((a, b) => a.done !== b.done ? a.done ? 1 : -1 : ord[a.pri] - ord[b.pri]);
+      list.innerHTML = sorted.map(t => `
+    <div class="tc${t.done ? ' done' : ''}" id="tc${t.id}">
+      <div class="tc-chk" onclick="toggleTask(${t.id})">${t.done ? '✓' : ''}</div>
+      <div class="tc-pd ${t.pri}"></div>
+      <div class="tc-lbl" onclick="toggleTask(${t.id})">${esc(t.text)}</div>
+      <button class="tc-del" onclick="delTask(${t.id})">×</button>
+    </div>`).join('');
+    }
+    function updateTaskSel() {
+      const sel = document.getElementById('sessTask');
+      sel.innerHTML = '<option value="">Select task for this session…</option>' +
+        S.tasks.filter(t => !t.done).map(t => `<option value="${t.id}">${esc(t.text)}</option>`).join('');
+    }
+    function spawnConf() {
+      const cols = ['var(--accent)', 'var(--accent2)', 'var(--amber)', 'var(--rose)', 'rgba(255,255,255,0.7)'];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div'); el.className = 'conf';
+        el.style.background = cols[Math.floor(Math.random() * cols.length)];
+        el.style.left = `${12 + Math.random() * 76}%`; el.style.top = `${18 + Math.random() * 32}%`;
+        el.style.setProperty('--ex', `${(Math.random() - 0.5) * 360}px`);
+        el.style.setProperty('--ey', `${-80 - Math.random() * 200}px`);
+        el.style.setProperty('--er', `${(Math.random() - 0.5) * 680}deg`);
+        el.style.setProperty('--dur', `${0.65 + Math.random() * 0.8}s`);
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        document.body.appendChild(el); setTimeout(() => el.remove(), 1800);
+      }
+    }
+
+    /* ─── CALENDAR ─── */
+    function renderCal() {
+      const grid = document.getElementById('calGrid');
+      const d = S.ui.calMon, y = d.getFullYear(), m = d.getMonth();
+      document.getElementById('calLbl').textContent = d.toLocaleString('default', { month: 'short', year: 'numeric' });
+      const firstDay = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate(), todayK = dateKey();
+      grid.innerHTML = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(h => `<div class="cal-hdr">${h}</div>`).join('');
+      for (let i = 0; i < firstDay; i++)grid.innerHTML += `<div class="cal-day other"></div>`;
+      for (let day = 1; day <= days; day++) {
+        const k = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const data = S.cal[k], isToday = k === todayK;
+        let dot = ''; if (data) { const cl = data.poms >= 4 ? 'prod' : data.poms >= 1 ? 'part' : 'rest'; dot = `<div class="cdot ${cl}"></div>`; }
+        grid.innerHTML += `<div class="cal-day${isToday ? ' today' : ''}" onclick="showDayInfo('${k}')" title="${data ? `${data.poms || 0} sessions, ${data.tasks || 0} tasks` : 'No sessions'}"><span>${day}</span>${dot}</div>`;
+      }
+    }
+    function calMonth(dir) { const d = S.ui.calMon; S.ui.calMon = new Date(d.getFullYear(), d.getMonth() + dir, 1); renderCal(); }
+    function showDayInfo(k) { const d = S.cal[k] || { poms: 0, tasks: 0 }; notif(`${k} — ${d.poms || 0} sessions · ${d.tasks || 0} tasks`); }
+
+    /* ─── LEADERBOARD ─── */
+    function updateLB() {
+      const name = S.user.name || 'Traveler';
+      const ex = S.lb.find(e => e.name === name);
+      if (ex) ex.pts = S.user.pts; else S.lb.push({ name, pts: S.user.pts });
+      S.lb.sort((a, b) => b.pts - a.pts); renderLB();
+    }
+    function renderLB() {
+      const list = document.getElementById('lbList'), me = S.user.name || 'Traveler';
+      const top = S.lb.slice(0, 8);
+      if (!top.length) { list.innerHTML = '<div class="lb-empty">Complete sessions to rank up.</div>'; return; }
+      const icons = ['◆', '◇', '◉', '○', '○', '○', '○', '○'];
+      list.innerHTML = top.map((e, i) => `
+    <div class="lb-row${e.name === me ? ' me' : ''}">
+      <span class="lb-rank">${icons[i]}</span>
+      <span class="lb-name">${esc(e.name)}</span>
+      <span class="lb-pts">${e.pts}</span>
+    </div>`).join('');
+    }
+
+    /* ─── STREAK ─── */
+    function getTier(n) { let t = TIERS[0]; for (const x of TIERS) if (n >= x.days) t = x; return t; }
+    function updateStreak() {
+      const today = dateKey(), yesterday = dateKey(new Date(Date.now() - 86400000));
+      if (S.user.lastActive === today) return;
+      S.user.streak = S.user.lastActive === yesterday ? S.user.streak + 1 : 1;
+      S.user.lastActive = today;
+      if (TIERS.some(t => t.days === S.user.streak)) setTimeout(() => showReward(getTier(S.user.streak)), 1500);
+      renderStreak();
+    }
+    function renderStreak() {
+      const n = S.user.streak;
+      document.getElementById('strkNum').textContent = n;
+      document.getElementById('strkDisp').textContent = `${n} day${n !== 1 ? 's' : ''}`;
+      const tier = getTier(n);
+      document.getElementById('strkIco').textContent = tier.ico;
+      document.getElementById('strkTier').textContent = tier.name;
+      document.getElementById('tierRows').innerHTML = TIERS.map((t, i) => {
+        const done = n >= t.days, isCur = tier.name === t.name, next = TIERS[i + 1];
+        const pct = done ? (next ? Math.min(100, ((n - t.days) / (next.days - t.days)) * 100) : 100) : 0;
+        return `<div class="tier-row${done ? ' achieved' : ''}${isCur ? ' current' : ''}"><span>${t.ico}</span><span style="flex:1;font-size:0.68rem">${t.name} (${t.days}d)</span><div class="tier-bar"><div class="tier-fill" style="width:${pct}%"></div></div>${done ? '<span style="font-size:0.62rem;color:var(--accent)">✓</span>' : ''}</div>`;
+      }).join('');
+    }
+    function showReward(tier) {
+      document.getElementById('rwIco').textContent = tier.ico;
+      document.getElementById('rwTtl').textContent = `${tier.name} Achieved`;
+      document.getElementById('rwBody').textContent = `${tier.days}-day streak. You are a "${tier.name}". Keep going.`;
+      document.getElementById('rewardModal').classList.remove('off');
+    }
+
+    /* ─── CHECK-IN ─── */
+    function doCheckin() {
+      if (S.user.checkedIn) { notif('Already checked in today.'); return; }
+      const today = dateKey(), yesterday = dateKey(new Date(Date.now() - 86400000));
+      if (S.user.lastActive === yesterday) S.user.streak = Math.max(S.user.streak, 1);
+      else if (S.user.lastActive !== today) S.user.streak = 1;
+      S.user.lastActive = today; S.user.checkedIn = true; S.user.pts += 3; ptsPopup(3);
+      document.getElementById('ciBtn').disabled = true; document.getElementById('ciBtn').textContent = 'Checked In';
+      document.getElementById('ciName').textContent = S.user.name || 'Traveler';
+      document.getElementById('ciModal').classList.remove('off');
+      renderStreak(); updateLB(); save(); updateHdr();
+    }
+
+    /* ─── SPOTIFY ─── */
+    function toggleSp() {
+      const d = document.getElementById('spotDock'); d.classList.toggle('open');
+      document.getElementById('spLabel').textContent = d.classList.contains('open') ? 'Music — click to collapse' : 'Music — click to expand';
+    }
+    function loadPl(id, chipId) {
+      document.getElementById('spFrame').src = `https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`;
+      document.querySelectorAll('.pl-chip').forEach(c => c.classList.remove('active'));
+      document.getElementById(chipId).classList.add('active');
+    }
+    function loadCustPl() {
+      const v = document.getElementById('custPl').value.trim(); if (!v) return;
+      const m = v.match(/playlist\/([a-zA-Z0-9]+)/); const id = m ? m[1] : v;
+      document.getElementById('spFrame').src = `https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`;
+      document.querySelectorAll('.pl-chip').forEach(c => c.classList.remove('active'));
+    }
+
+    /* ─── SETTINGS ─── */
+    function openSettings() {
+      const { work, short, long: l } = S.timer.dur;
+      document.getElementById('setWork').value = Math.floor(work / 60);
+      document.getElementById('setShort').value = Math.floor(short / 60);
+      document.getElementById('setLong').value = Math.floor(l / 60);
+      document.getElementById('setLA').value = S.timer.longAfter;
+      document.getElementById('settingsModal').classList.remove('off');
+    }
+    function saveSettings() {
+      S.timer.dur.work = (parseInt(document.getElementById('setWork').value) || 25) * 60;
+      S.timer.dur.short = (parseInt(document.getElementById('setShort').value) || 5) * 60;
+      S.timer.dur.long = (parseInt(document.getElementById('setLong').value) || 15) * 60;
+      S.timer.longAfter = parseInt(document.getElementById('setLA').value) || 4;
+      if (!S.timer.running) { S.timer.remaining = S.timer.dur[S.timer.mode]; S.timer.total = S.timer.dur[S.timer.mode]; updateDisp(); }
+      buildDots(); save(); closeModal('settingsModal'); notif('Settings saved.');
+    }
+
+    /* ─── THEME ─── */
+    function setTheme(name) { S.user.theme = name; applyTheme(name, true); save(); }
+    function applyTheme(name, animate) {
+      const el = document.documentElement;
+      if (animate) { el.style.transition = 'background 0.65s ease'; setTimeout(() => el.style.transition = '', 750); }
+      el.setAttribute('data-theme', name);
+      document.querySelectorAll('.th-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('th-' + name)?.classList.add('active');
+      applyRingColors(name);
+      document.getElementById('particles').innerHTML = '';
+      initParticlesForTheme(name);
+    }
+
+    /* ─── HEADER ─── */
+    function updateHdr() {
+      document.getElementById('ptsDisp').textContent = `${S.user.pts} pts`;
+      document.getElementById('strkDisp').textContent = `${S.user.streak} day${S.user.streak !== 1 ? 's' : ''}`;
+      document.getElementById('usernameInp').value = S.user.name;
+      const cb = document.getElementById('ciBtn');
+      if (S.user.checkedIn) { cb.disabled = true; cb.textContent = 'Checked In'; }
+      renderStreak(); renderLB();
+    }
+
+    /* ─── EVENTS ─── */
+    document.getElementById('usernameInp').addEventListener('input', function () { S.user.name = this.value.trim() || 'Traveler'; updateLB(); save(); });
+    document.getElementById('taskInp').addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+    document.querySelectorAll('.overlay').forEach(o => { o.addEventListener('click', e => { if (e.target === o) o.classList.add('off'); }); });
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); toggleTimer(); }
+      if (e.code === 'KeyR') resetTimer();
+      if (e.code === 'KeyS') skipSess();
+      if (e.code === 'KeyM') toggleSp();
+      if (e.code === 'KeyT') { const ts = ['ghibli', 'light', 'dark', 'space']; const cur = document.documentElement.getAttribute('data-theme') || 'ghibli'; setTheme(ts[(ts.indexOf(cur) + 1) % ts.length]); }
+    });
+
+    /* ─── INIT ─── */
+    function init() {
+      load();
+      const today = dateKey(), yesterday = dateKey(new Date(Date.now() - 86400000));
+      if (S.user.lastActive && S.user.lastActive !== today && S.user.lastActive !== yesterday) { S.user.streak = 0; S.user.checkedIn = false; save(); }
+      if (S.user.lastActive !== today) S.user.checkedIn = false;
+      S.timer.remaining = S.timer.dur.work; S.timer.total = S.timer.dur.work;
+      applyTheme(S.user.theme || 'ghibli', false);
+      renderCal(); renderTasks(); updateTaskSel(); updateDisp(); buildDots(); updateHdr(); updateLB();
+      console.log('Promogo ready — Space:play/pause R:reset S:skip M:music T:theme');
+    }
+    init();
+  </script>
+</body>
+
+</html>
